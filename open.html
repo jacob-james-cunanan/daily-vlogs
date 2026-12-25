@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening your journal</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;background:#080f24;color:#fff;font:1.05rem/1.5 -apple-system,system-ui,sans-serif;text-align:center}a{color:#0a1c4b;background:#fff;padding:15px 26px;border-radius:3px;font-weight:600;text-decoration:none}p{margin:0;max-width:20em}</style>
+</head>
+<body>
+<p id="say">Opening your journal in this browser.</p>
+<a id="go" hidden>Open it now</a>
+<script>
+// The app hands over only the id of its own page, after the #. Anything else goes nowhere.
+const id = location.hash.slice(1), say = document.getElementById('say'), go = document.getElementById('go');
+if (/^[A-Za-z0-9]{16,40}$/.test(id)) {
+  const to = 'https://claude.ai/artifact/' + id;
+  go.href = to; setTimeout(() => { go.hidden = false; }, 2500);
+  location.replace(to);
+} else say.textContent = 'This page opens a journal from inside its app.';
+</script>
+</body>
+</html>
