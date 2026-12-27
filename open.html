@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;background:#080f24;color:#fff;font:1.05rem/1.5 -apple-system,system-ui,sans-serif;text-align:center}a{color:#0a1c4b;background:#fff;padding:15px 26px;border-radius:3px;font-weight:600;text-decoration:none}p{margin:0;max-width:20em}</style>
+</head>
+<body>
+<p id="say">Opening in this browser.</p>
+<a id="go" hidden>Open it now</a>
+<script>
+// Opens one address and nothing else, so that nobody can use this page to send people to a copy that asks for their password.
+// This file is public, so it knows that address only by its fingerprint.
+const id = location.hash.slice(1), say = document.getElementById('say'), go = document.getElementById('go');
+crypto.subtle.digest('SHA-256', new TextEncoder().encode(id)).then(d => {
+  if ([...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('') !== '85c540c26e92e368d8ec3ea187d9ac442923fac0e21cc68ab408cb5682849fbd') { say.textContent = 'There is nothing to open here.'; return; }
+  const to = 'https://claude.ai/artifact/' + id;
+  go.href = to; setTimeout(() => { go.hidden = false; }, 2500);
+  location.replace(to);
+});
+</script>
+</body>
+</html>
